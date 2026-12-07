@@ -19,7 +19,7 @@ Roller sonradan değiştirilemez.
 |---|---|---|---|
 | A · Bellek ve yükleyici | _ad soyad_ | _kullanıcı adı_ | `memory.py`, `vole.py` |
 | B · CPU çekirdeği | _ad soyad_ | _kullanıcı adı_ | `cpu.py` |
-| C · Kayan nokta ve test | _ad soyad_ | _kullanıcı adı_ | `float8.py`, `tests/` |
+| C · Kayan nokta ve test | Mahmut Vahid | mvahidcintosun | `float8.py`, `tests/` |
 
 ## Klasör yapısı
 
