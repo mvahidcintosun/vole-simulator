@@ -17,7 +17,7 @@ Roller sonradan değiştirilemez.
 
 | Rol | Üye | GitHub | Dosyalar |
 |---|---|---|---|
-| A · Bellek ve yükleyici | _ad soyad_ | _kullanıcı adı_ | `memory.py`, `vole.py` |
+| A · Bellek ve yükleyici | Medine | medineerkek690 | `memory.py`, `vole.py` |
 | B · CPU çekirdeği | Didem | didemozdmrr | `cpu.py` |
 | C · Kayan nokta ve test | Mahmut Vahid | mvahidcintosun | `float8.py`, `tests/` |
 
