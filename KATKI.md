@@ -10,3 +10,4 @@ Her iş için bir satır ekleyin. Commit bağlantısı: GitHub'da commit'e tıkl
 | 09.12.2026 | Didem | CPU sınıfı, yazmaçlar, PC, IR ve başlangıç durumu eklendi | 0.5 | https://github.com/mvahidcintosun/vole-simulator/commit/7c1ac18eee86c51e3387f3b1fe8bee4168b55103 |
 | 09.12.2026 | Didem | fetch ve decode metotları eklendi, örnek komutlarla test edildi | 0.5 | https://github.com/mvahidcintosun/vole-simulator/commit/eaa9f25b95ee645b7e7bf5b2b413bc9778e37f87 |
 | 09.12.2026 | Mahmut Vahid | float8.py: decode (byte → işaret, üs, mantis) ve encode yazıldı, 5C ve DC ile test edildi; kâğıt üzerinde normalleştirme çalışıldı | 2 | https://github.com/mvahidcintosun/vole-simulator/commit/a23be1e51ed6cb019ee568c8872ce736f93cea4a |
+| 09.12.2026 | Medine | Bellek: write eklendi; Yükleyici: dosya okuma ve açıklama/boş satır atlama eklendi | 1.5 | https://github.com/mvahidcintosun/vole-simulator/commit/57628b61c74ebaf2910d64640bcb2c0180444394 |
