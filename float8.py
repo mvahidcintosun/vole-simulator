@@ -20,14 +20,6 @@ def encode(isaret, us, mantis):
 
 
 
-# Bicim: S EEE MMMM  (1 isaret, 3 bit us excess-4, 4 bit mantis .MMMM)
-# Kural: 6 isleminde Python float YOK, sadece tam sayi ve bit islemleri.
-
-
-# --- 1. decode: byte -> (isaret, us, mantis) ---
-
-
-# --- 2. encode: (isaret, us, mantis) -> byte ---
 
 
 # --- 3. add: iki byte -> bir byte (6 komutu) ---
