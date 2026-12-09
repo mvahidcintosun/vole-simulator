@@ -6,6 +6,13 @@ def decode(b):
     return isaret, us, mantis
 
 def encode(isaret, us, mantis):
+    if us > 3:
+        raise ValueError("FLOAT OVERFLOW")
+    if us < -4:
+        return 0
+    if mantis == 0:
+        return 0
+    
     us_bits = (us + 4) & 0b111
     mantis_bits = mantis & 0b1111
     isaret_bits = ( isaret &1 ) << 7
@@ -30,3 +37,6 @@ def encode(isaret, us, mantis):
 print(decode(0x5C))
 print(hex(encode(0, 1, 12)))
 print(hex(encode(1, 1, 12)))
+print(hex(encode(0, -5, 12)))   # 0x0
+print(hex(encode(1, 2, 0)))     # 0x0
+print(hex(encode(0, 4, 12)))    # FLOAT OVERFLOW
