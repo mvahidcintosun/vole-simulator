@@ -18,11 +18,41 @@ def encode(isaret, us, mantis):
     isaret_bits = ( isaret &1 ) << 7
     return isaret_bits | (us_bits << 4) | mantis_bits
 
+def add(b1, b2):
+    i1, u1, m1 = decode(b1)
+    i2, u2, m2 = decode(b2)
+    
+    if m1 == 0 and m2 == 0:
+        return 0
+    if m1 == 0:
+        return encode(i2, u2, m2)
+    if m2 == 0:
+        return encode(i1, u1, m1)
+    if u1 < u2:
+        fark = u2 - u1
+        m1 = m1 >> fark 
+        u1 = u2
+    elif u2 < u1:
+        fark = u1 - u2
+        m2 = m2 >> fark 
+        u2 = u1
+    u = u1 
+    if i1 == i2:
+        m = m1 + m2
+        i = i1
+    else:
+        if m1 >= m2:
+            m = m1 - m2
+            i = i1
+        else:
+            m = m2 - m1
+            i = i2
+    if m == 0:
+        return 0       
+    
 
 
 
-
-# --- 3. add: iki byte -> bir byte (6 komutu) ---
 
 
 # --- deneme (sonra tests/ altina tasinacak) ---
