@@ -21,7 +21,7 @@ def encode(isaret, us, mantis):
 def add(b1, b2):
     i1, u1, m1 = decode(b1)
     i2, u2, m2 = decode(b2)
-    
+
     if m1 == 0 and m2 == 0:
         return 0
     if m1 == 0:
@@ -48,17 +48,15 @@ def add(b1, b2):
             m = m2 - m1
             i = i2
     if m == 0:
-        return 0       
+        return 0  
+
+    while m > 0b1111:
+        m >>= 1 
+        u += 1
+
+    while m < 0b1000:
+        m <<= 1
+        u -= 1
+        
+    return encode(i, u, m)
     
-
-
-
-
-
-# --- deneme (sonra tests/ altina tasinacak) ---
-print(decode(0x5C))
-print(hex(encode(0, 1, 12)))
-print(hex(encode(1, 1, 12)))
-print(hex(encode(0, -5, 12)))   # 0x0
-print(hex(encode(1, 2, 0)))     # 0x0
-print(hex(encode(0, 4, 12)))    # FLOAT OVERFLOW
