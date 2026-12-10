@@ -7,5 +7,10 @@ def load_program(filename):
     with open(filename) as file:
         for line in file:
             address, value=line.split(":")
-            print(address.strip(),value.strip())
-load_program("test.txt") #deneme
+            address=int(address.strip(),16)
+            value=value.strip()
+            first=value[0:2]
+            print(first,int(first,16))
+            
+                
+load_program("test.txt") 
