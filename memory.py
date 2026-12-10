@@ -6,5 +6,6 @@ def write(address,value):
 def load_program(filename):
     with open(filename) as file:
         for line in file:
-            print(line.strip())
-load_program("test.txt")
+            address, value=line.split(":")
+            print(address.strip(),value.strip())
+load_program("test.txt") #deneme
