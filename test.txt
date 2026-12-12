@@ -1,4 +1,4 @@
-#deneme programı
+;deneme programı
 00: 2005 ; R0 <-05
 02: C000
 80: 2A
