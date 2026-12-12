@@ -1,3 +1,4 @@
+import float8
 memory = [0]*256
 def read(address):
     return memory[address]
@@ -36,7 +37,34 @@ def load_program(filename):
             except ValueError:
                 errors.append(line_number)
                 continue
-    print(errors)    
-load_program("test.txt") 
-print(read(0),read(1),read(2),read(3),read(0x80))
+    return(errors)    
+def op_load_value(registers,r,value):
+    registers[r]=value
+def op_store(registers,r,address):
+    write(address,registers[r])
+def op_load_memory(registers,r,address):
+    registers[r]=read(address)
+def op_load_indirect(registers,r,s):
+    registers[r]=read(registers[s])
+def op_store_indirect(registers,r,s):
+    write(registers[s],registers[r])
+def op_output(registers,r,x):
+    value=registers[r]
+    if x==0:
+        return format(value,"02X")
+    elif x==1:
+        if value >= 128:
+            value=value-256
+        return str(value)
+    elif x==2:
+        return chr(value)
+    elif x==3:
+        isaret,us,mantis=float8.decode(value)
+        result=(mantis/16)*2**us
+        if isaret==1:
+            result=-result
+        return str(result)
+
+
+
 
