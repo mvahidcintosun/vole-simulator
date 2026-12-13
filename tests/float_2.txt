@@ -1,0 +1,6 @@
+; float: 7F + 7F, tasma (overflow) testi
+00: 217F   ; R1 <- 7F
+02: 227F   ; R2 <- 7F
+04: 6312   ; R3 <- R1 + R2 (float, tasma bekleniyor)
+06: F300   ; R3'ü hex yazdir (tasma sonrasi calisacak mi?)
+08: C000   ; dur
