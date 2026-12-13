@@ -12,21 +12,21 @@ def load_program(filename):
             if line=="":
                 continue
             if ":" not in line:
-                errors.append(line_number)
+                errors.append((line_number, f"missing ':' in '{line}'"))
                 continue
             if len(line.split(":")[0].strip())!=2:
-                errors.append(line_number)
+                errors.append((line_number, f"invalid hex value '{line}'"))
                 continue
             address, value=line.split(":")
             try:
                 address=int(address.strip(),16)
                 value=value.strip()
                 if len(value)!=2 and len(value)!=4 :
-                    errors.append(line_number)
+                    errors.append((line_number, f"invalid hex value '{line}'"))
                     continue
                 if len(value)==4:
                     if address == 0xFF:
-                        errors.append(line_number)
+                        errors.append((line_number, f"invalid hex value '{line}'"))
                         continue
                     first=value[0:2]
                     second=value[2:4]
@@ -35,7 +35,7 @@ def load_program(filename):
                 elif len(value)==2:
                     write(address,int(value,16))    
             except ValueError:
-                errors.append(line_number)
+                errors.append((line_number, f"invalid hex value '{line}'"))
                 continue
     return(errors)    
 def op_load_value(registers,r,value):
