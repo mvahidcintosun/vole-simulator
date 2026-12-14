@@ -1,4 +1,5 @@
 import float8
+import memory
 class CPU:
     def __init__(self, memory, start_pc=0):
         self.memory=memory
@@ -80,6 +81,26 @@ class CPU:
                 self.pc = xy 
                 return f"PC={xy:02X}"
             return "no jump"
+        elif opcode == 0x1:
+            memory.op_load_memory(self.registers,r,xy)
+            return f"R{r:X}={self.registers[r]:02X}"
+        elif opcode == 0x2:
+            memory.op_load_value(self.registers,r,xy)
+            return f"R{r:X}={self.registers[r]:02X}"
+        elif opcode == 0x3:
+            memory.op_store(self.registers,r,xy)
+            return f"[{xy:02X}]={self.registers[r]:02X}"
+        elif opcode == 0xD:
+            memory.op_load_indirect(self.registers,r,t)
+            return f"R{r:X}={self.registers[r]:02X}"
+        elif opcode == 0xE:
+            memory.op_store_indirect(self.registers,r,t)
+            return f"[{self.registers[t]:02X}]={self.registers[r]:02X}"
+        elif opcode == 0xF:
+            text = memory.op_output(self.registers,r,t)
+            self.outputs.append(text)
+            return f"output: {text}"
+        
 
     def step(self) :
         if self.halted:
