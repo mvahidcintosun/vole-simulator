@@ -28,4 +28,27 @@ if errors:
 initial=memory.memory[:]
 machine=cpu.CPU(memory.memory,start)
 machine.run()
-print(machine.halt_reason)
+print("OUTPUT:")
+for text in machine.outputs:
+    print(f"  {text}")
+if trace:
+    print("TRACE:")
+    print(f" {'STEP':>4} {'PC':2} {'IR':4} {'INSTRUCTION'} EFFECT")
+    for line in machine.trace:
+        print(line)
+print("FINAL STATE:")
+print(f"  {machine.halt_reason} after {machine.step_count} steps") 
+for first in (0,8):
+    row=" "
+    for i in range(first, first+8):
+        row+= f" R{i:X}={machine.registers[i]:02X}"
+    print(row)
+changed=[]
+for address in range(256):
+    if memory.memory[address]!=initial[address]:
+        changed.append(f"[{address:02X}]={memory.memory[address]:02X}")
+if changed:
+    print("  Changed memory: "+" ".join(changed))
+else:
+    print("  Changed memory: none")
+
