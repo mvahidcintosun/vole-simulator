@@ -1,0 +1,10 @@
+; Test 2: ikiye tumleyen ve tasma (Didem)
+00: 21FB ; R1 <- FB (-5)
+02: 2203 ; R2 <- 03 (+3)
+04: 5312 ; R3 <- R1 + R2 = FE (-2)
+06: F301 ; R3'u isaretli yazdir (-2)
+08: 2464 ; R4 <- 64 (+100)
+0A: 2532 ; R5 <- 32 (+50)
+0C: 5645 ; R6 <- R4 + R5 = 96 (-106, OVERFLOW)
+0E: F601 ; R6'yi isaretli yazdir (-106)
+10: C000 ; dur

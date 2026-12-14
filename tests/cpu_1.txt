@@ -1,0 +1,9 @@
+; Test 1: ileri sayan dongu (Didem)
+00: 200C ; R0 <- 0C
+02: 2300 ; R3 <- 00
+04: 2403 ; R4 <- 03
+06: B30C ; R3 == R0 ise 0C'ye atla
+08: 5334 ; R3 <- R3 + R4
+0A: B006 ; 06'ya geri don 
+0C: F301 ; R3'u isaretli yazdir
+0E: C000 ; dur
