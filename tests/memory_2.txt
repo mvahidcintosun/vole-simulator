@@ -1,0 +1,9 @@
+;Test 2: F cikti modlari
+00: 20FF ; R0 <- FF
+02: F000 ; R0 hex yazdir
+04: F001 ; R0 isaretli onluk yazdir
+06: 2141 ; R1 <- 41 ('A')
+08: F102 ; R1 ASCII karakter yazdir
+0A: 225C ; R2 <- 5C (float8)
+0C: F203 ; R2 kayan nokta yazdir
+0E: C000 ; dur
