@@ -89,6 +89,16 @@ GEÇTİ memory_2.txt
 
 İlk çalıştırmada 6 testten 5'i geçti; yalnızca `memory_1.txt` beklenen dosyadaki girinti farkı nedeniyle kaldı. İlgili düzeltme uygulandıktan sonra testlerin yeniden çalıştırılmasıyla sonucun 6/6 seviyesine çıkması beklenmektedir.
 
+15 Aralık'ta memory_1_beklenen.txt dosyasındaki girinti 4 boşluktan 2 boşluğa düzeltildi (değerler değişmedi, YZ yardımıyla yapıldı ve beyan edildi). Yeniden çalıştırmada 6/6 test geçti.
+
+GEÇTİ cpu_1.txt
+GEÇTİ cpu_2.txt
+GEÇTİ float_1.txt
+GEÇTİ float_2.txt
+GEÇTİ memory_1.txt
+GEÇTİ memory_2.txt
+6/6 test geçti
+
 ---
 
 ## 5. Testlerle bulunan sorunlar ve çözümleri
