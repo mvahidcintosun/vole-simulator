@@ -33,7 +33,7 @@ for text in machine.outputs:
     print(f"  {text}")
 if trace:
     print("TRACE:")
-    print(f" {'STEP':>4} {'PC':2} {'IR':4} {'INSTRUCTION'} EFFECT")
+    print(f" {'STEP':>4} {'PC':2} {'IR':4} {'INSTRUCTION':<22} EFFECT")
     for line in machine.trace:
         print(line)
 print("FINAL STATE:")
