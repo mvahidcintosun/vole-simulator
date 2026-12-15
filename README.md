@@ -11,6 +11,16 @@ Brookshear *Computer Science: An Overview* (12. Global Baskı) Ek C'deki makine 
 python vole.py program.txt [--trace] [--start XY]
 ```
 
+## Testler
+
+Proje kök klasöründen:
+
+```
+python run_tests.py
+```
+
+`tests/` altındaki 6 test programını (`*.txt`) `vole.py` ile çalıştırır ve çıktıyı elle hesaplanmış `*_beklenen.txt` dosyasıyla karşılaştırır. Ayrıntılar ve sonuçlar: [`tests/TEST_RAPORU.md`](tests/TEST_RAPORU.md).
+
 ## Ekip ve roller
 
 Roller sonradan değiştirilemez.
@@ -28,7 +38,8 @@ vole.py      komut satırı, çıktı            (Rol A)
 memory.py    bellek, yükleyici, dosya okuma (Rol A)
 cpu.py       yazmaçlar, komut döngüsü       (Rol B)
 float8.py    8 bitlik kayan nokta           (Rol C)
-tests/       test programları + çalıştırıcı (Rol C, üye başına 2 test)
+tests/       test programları + beklenen çıktılar (üye başına 2 test)
+run_tests.py test çalıştırıcı               (Rol C)
 KATKI.md     katkı günlüğü
 ```
 
