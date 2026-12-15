@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Hazırlayan** | Mahmut Vahid (Rol C) |
-| **Tarih** | 14.12.2026 |
+| **Tarih** | 14.12.2026 (güncelleme: 15.12.2026) |
 | **Test sayısı** | 6 (üye başına 2) |
-| **Sonuç** | 5/6 geçti, memory_1 düzeltme bekliyor |
+| **Sonuç** | 6/6 geçti |
 
 ---
 
@@ -75,7 +75,7 @@ Beklenen çıktılar, ilgili programların komutları ve 8-bit kayan noktalı sa
 
 ## 4. Sonuçlar
 
-İlk aşamada (Medine'nin düzeltmesini çekmeden önce) `run_tests.py` çıktısı şu şekildeydi:
+14 Aralık'taki ilk çalıştırmada `run_tests.py` çıktısı şu şekildeydi:
 
 ```
 GEÇTİ cpu_1.txt
@@ -87,10 +87,11 @@ GEÇTİ memory_2.txt
 5/6 test geçti
 ```
 
-İlk çalıştırmada 6 testten 5'i geçti; yalnızca `memory_1.txt` beklenen dosyadaki girinti farkı nedeniyle kaldı. İlgili düzeltme uygulandıktan sonra testlerin yeniden çalıştırılmasıyla sonucun 6/6 seviyesine çıkması beklenmektedir.
+İlk çalıştırmada 6 testten 5'i geçti; yalnızca `memory_1.txt` beklenen dosyadaki girinti farkı nedeniyle kaldı.
 
-15 Aralık'ta memory_1_beklenen.txt dosyasındaki girinti 4 boşluktan 2 boşluğa düzeltildi (değerler değişmedi, YZ yardımıyla yapıldı ve beyan edildi). Yeniden çalıştırmada 6/6 test geçti.
+15 Aralık'ta `memory_1_beklenen.txt` dosyasındaki girinti 4 boşluktan 2 boşluğa düzeltildi (değerler değişmedi, YZ yardımıyla yapıldı ve beyan edildi). Yeniden çalıştırmada 6/6 test geçti:
 
+```
 GEÇTİ cpu_1.txt
 GEÇTİ cpu_2.txt
 GEÇTİ float_1.txt
@@ -98,6 +99,7 @@ GEÇTİ float_2.txt
 GEÇTİ memory_1.txt
 GEÇTİ memory_2.txt
 6/6 test geçti
+```
 
 ---
 
@@ -106,7 +108,7 @@ GEÇTİ memory_2.txt
 ### Sorun 1 · memory_1 girinti farkı
 - **Sorun:** memory_1 beklenen dosyasında FINAL STATE satırlarının 4 boşlukla girintilenmiş olması
 - **Nasıl fark edildi:** Runner çıktıyı karşılaştırırken memory_1.txt için KALDI vermesiyle fark edildi; değerlerin doğru olduğu görüldü
-- **Çözüm:** Girintinin 2 boşluğa çekilmesi için Medine'ye bildirildi (düzeltme sonrası 6/6 için yeniden çalıştırılacak)
+- **Çözüm:** Medine'ye bildirildi; 15 Aralık'ta girinti 2 boşluğa çekildi (değerler değişmedi, YZ yardımıyla, commit `9248cf6`) ve yeniden çalıştırmada 6/6 geçti
 
 ### Sorun 2 · Sondaki satır sonu
 - **Sorun:** vole.py çıktısının sonunda fazladan satır sonu bulunması, beklenen dosyaların çoğunda bulunmaması
