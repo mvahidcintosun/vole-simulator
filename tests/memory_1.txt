@@ -1,7 +1,7 @@
 ;Test 1: bellek yazma, okuma ve dolayli adresleme  
 00: 2050 ; R0 <-50 (hedef adres)
 02: 214A ; R1 <-4A (keydedilecek deger)
-04: E100 ; [R0] <- E1 (yani [50]<- 4A)
+04: E100 ; [R0] <- R1 (yani [50]<- 4A)
 06: D200 ; R2 <-[R0] (yani R2 <- [50])
 08: 3251 ; [51] <-R2
 0A: 1351 ; R3 <- [51]
